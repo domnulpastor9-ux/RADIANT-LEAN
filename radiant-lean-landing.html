@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radiant & Lean · 30-Day Transformation Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #4a1942;
+    --plum-light: #6b2960;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --blush: #f5e8e0;
+    --cream: #fdf8f4;
+    --text: #2a1a28;
+    --text-mid: #6b5068;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--plum);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(245,232,224,0.06) 0%, transparent 50%);
+  }
+
+  .hero-noise {
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    margin-bottom: 32px;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.0;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 26px);
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 40px;
+    line-height: 1.5;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    margin-bottom: 48px;
+    font-weight: 300;
+    max-width: 440px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-cta-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--plum);
+    padding: 20px 48px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 50px rgba(201,168,76,0.3);
+  }
+
+  .hero-trust {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* Hero visual side */
+  .hero-visual {
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+    position: relative;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 40px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-card-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .pillar-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pillar-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .pillar-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  .pillar-text strong {
+    display: block;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .pillar-text span {
+    color: rgba(255,255,255,0.45);
+    font-size: 13px;
+    font-weight: 300;
+  }
+
+  .hero-divider {
+    height: 1px;
+    background: rgba(201,168,76,0.15);
+    margin: 28px 0;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--gold-light);
+    font-weight: 300;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* GOLD STRIP */
+  .strip {
+    background: var(--gold);
+    padding: 18px 40px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--plum);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ABOUT SECTION */
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 40px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--plum);
+    margin-bottom: 24px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .section-body {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--text-mid);
+    font-weight: 300;
+    max-width: 600px;
+  }
+
+  /* FOR WHO */
+  .for-who {
+    background: var(--blush);
+    padding: 100px 0;
+  }
+
+  .for-who .section {
+    padding-top: 0;
+    padding-bottom: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .check-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 40px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--text-mid);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .check-item::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 12px;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  /* WHAT'S INSIDE */
+  .inside-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    background: var(--gold);
+  }
+
+  .inside-card {
+    background: var(--cream);
+    padding: 44px 36px;
+    transition: background 0.3s;
+  }
+
+  .inside-card:hover {
+    background: var(--blush);
+  }
+
+  .inside-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: rgba(74,25,66,0.08);
+    line-height: 1;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .inside-icon {
+    font-size: 24px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .inside-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--plum);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .inside-desc {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* SAMPLE DAYS */
+  .days-section {
+    background: var(--plum);
+    padding: 100px 0;
+  }
+
+  .days-section .section {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .days-section .section-title {
+    color: var(--white);
+  }
+
+  .days-section .section-label {
+    color: var(--gold);
+  }
+
+  .days-section .section-body {
+    color: rgba(255,255,255,0.55);
+  }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .day-card {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .day-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-4px);
+  }
+
+  .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .day-theme {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .day-tagline {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    margin-bottom: 24px;
+  }
+
+  .meal-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .meal-tag {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .meal-tag:last-child {
+    border-bottom: none;
+  }
+
+  .meal-tag span:first-child {
+    color: rgba(201,168,76,0.8);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    width: 70px;
+    flex-shrink: 0;
+  }
+
+  .meal-cal {
+    color: rgba(255,255,255,0.3) !important;
+    font-size: 12px !important;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 100px 0;
+    background: var(--cream);
+  }
+
+  .testimonials .section {
+    padding-top: 0;
+    padding-bottom: 0;
+    text-align: center;
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+    text-align: left;
+  }
+
+  .testi-card {
+    background: var(--white);
+    padding: 40px 36px;
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 4px 40px rgba(74,25,66,0.05);
+  }
+
+  .testi-stars {
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+  }
+
+  .testi-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .testi-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--plum);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .testi-detail {
+    font-size: 12px;
+    color: var(--text-mid);
+    font-weight: 300;
+    margin-top: 4px;
+  }
+
+  /* PRICING */
+  .pricing {
+    background: var(--blush);
+    padding: 100px 0;
+  }
+
+  .pricing .section {
+    padding-top: 0;
+    padding-bottom: 0;
+    text-align: center;
+  }
+
+  .pricing-card {
+    max-width: 560px;
+    margin: 60px auto 0;
+    background: var(--plum);
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+  }
+
+  .pricing-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--plum);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    margin-bottom: 32px;
+  }
+
+  .price-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .price-was {
+    font-size: 20px;
+    color: rgba(255,255,255,0.3);
+    text-decoration: line-through;
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  .price-now {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .price-now sup {
+    font-size: 32px;
+    vertical-align: super;
+  }
+
+  .price-note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 40px;
+  }
+
+  .include-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+    margin-bottom: 48px;
+  }
+
+  .include-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 300;
+  }
+
+  .include-item::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .btn-primary-large {
+    width: 100%;
+    background: var(--gold);
+    color: var(--plum);
+    padding: 22px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-primary-large:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 50px rgba(201,168,76,0.25);
+  }
+
+  .guarantee-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* FAQ */
+  .faq {
+    padding: 100px 0;
+    background: var(--cream);
+  }
+
+  .faq .section {
+    padding-top: 0;
+    padding-bottom: 0;
+    max-width: 800px;
+  }
+
+  .faq-list {
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid rgba(74,25,66,0.1);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(74,25,66,0.1);
+    padding: 28px 0;
+    cursor: pointer;
+  }
+
+  .faq-q {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--plum);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .faq-toggle {
+    font-size: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    font-weight: 300;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 200px;
+    padding-top: 16px;
+  }
+
+  .faq-item.open .faq-toggle {
+    transform: rotate(45deg);
+  }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    background: var(--plum);
+    padding: 100px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,168,76,0.1) 0%, transparent 60%);
+  }
+
+  .footer-cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 70px);
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-cta-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .footer-cta-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-cta .btn-primary {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+
+  nav.scrolled {
+    background: rgba(74,25,66,0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+
+  .nav-logo em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    padding: 10px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--plum);
+    border-color: var(--gold);
+  }
+
+  /* Footer */
+  footer {
+    background: #1a0a18;
+    padding: 40px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 1px;
+  }
+
+  footer a { color: rgba(201,168,76,0.5); text-decoration: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 60px;
+      padding: 100px 24px 60px;
+    }
+    .for-who .section {
+      grid-template-columns: 1fr;
+    }
+    .inside-grid {
+      grid-template-columns: 1fr;
+    }
+    .days-grid {
+      grid-template-columns: 1fr;
+    }
+    .testi-grid {
+      grid-template-columns: 1fr;
+    }
+    .section { padding: 60px 24px; }
+    nav { padding: 16px 24px; }
+    .pricing-card { padding: 40px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Radiant <em>&</em> Lean</a>
+  <a href="#pricing" class="nav-cta">Get the Plan</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="hero-badge">The 30-Day Method · For Women 30+</span>
+      <h1 class="hero-title">Radiant<br><em>& Lean</em></h1>
+      <p class="hero-subtitle">A 30-day transformation to feel lighter, stronger, and more radiant — starting day one.</p>
+      <p class="hero-desc">Three nourishing meals with full recipes, gentle daily movement you can do at home, vitamins for midlife health, and calming evening rituals designed to work with your body — not against it.</p>
+      <div class="hero-cta-group">
+        <a href="#pricing" class="btn-primary">
+          Start My Transformation →
+        </a>
+        <span class="hero-trust">Instant digital download · One-time payment · No subscriptions</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <p class="hero-card-label">What's inside every day</p>
+        <ul class="pillar-list">
+          <li class="pillar-item">
+            <div class="pillar-icon">☀️</div>
+            <div class="pillar-text">
+              <strong>Morning Ritual</strong>
+              <span>Nourishing breakfast + gentle mini-moves to wake your metabolism</span>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <div class="pillar-icon">🌿</div>
+            <div class="pillar-text">
+              <strong>Afternoon Fuel</strong>
+              <span>Satisfying lunch + calorie-burning activity ideas under 30 min</span>
+            </div>
+          </li>
+          <li class="pillar-item">
+            <div class="pillar-icon">🌙</div>
+            <div class="pillar-text">
+              <strong>Evening Restore</strong>
+              <span>Light dinner + pre-sleep ritual to calm cortisol and burn fat at rest</span>
+            </div>
+          </li>
+        </ul>
+        <div class="hero-divider"></div>
+        <div class="hero-stats">
+          <div>
+            <span class="stat-num">30</span>
+            <span class="stat-label">Days</span>
+          </div>
+          <div>
+            <span class="stat-num">90</span>
+            <span class="stat-label">Recipes</span>
+          </div>
+          <div>
+            <span class="stat-num">~200</span>
+            <span class="stat-label">Kcal deficit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">✦ &nbsp; Designed for real women with real lives — no gym required &nbsp; ✦</div>
+
+<!-- FOR WHO -->
+<section class="for-who">
+  <div class="section">
+    <div class="reveal">
+      <p class="section-label">This is for you</p>
+      <h2 class="section-title">Finally a plan that<br><em>works with your body,</em><br>not against it.</h2>
+      <p class="section-body">After 30, your metabolism, hormones, and sleep patterns change. This plan was designed specifically to honor that — gently, joyfully, and without deprivation.</p>
+    </div>
+    <div class="reveal">
+      <ul class="check-list">
+        <li class="check-item">You want to lose weight steadily without feeling starved or exhausted</li>
+        <li class="check-item">You're in your 30s, 40s, or 50s and notice your old approach isn't working anymore</li>
+        <li class="check-item">You don't have hours for the gym — you need movement that fits real life</li>
+        <li class="check-item">You want your face to look slimmer and your energy to come back</li>
+        <li class="check-item">You're ready to build habits that outlast this 30 days</li>
+        <li class="check-item">You want a plan that's warm, supportive, and actually joyful to follow</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section style="background: var(--cream); padding: 100px 0;">
+  <div style="max-width:1200px; margin:0 auto; padding: 0 40px;">
+    <div class="reveal" style="text-align:center; margin-bottom: 0;">
+      <p class="section-label">Everything included</p>
+      <h2 class="section-title" style="max-width: 600px; margin: 0 auto;">30 days of structure,<br>so you never have to<br><em>think too hard.</em></h2>
+    </div>
+    <div class="inside-grid reveal">
+      <div class="inside-card">
+        <span class="inside-num">01</span>
+        <span class="inside-icon">🍽️</span>
+        <h3 class="inside-title">90 Complete Recipes</h3>
+        <p class="inside-desc">Three full meals every day — breakfast, lunch, and dinner — with ingredients, portion sizes, and step-by-step methods. Real food, real flavor.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-num">02</span>
+        <span class="inside-icon">🔥</span>
+        <h3 class="inside-title">Daily Calorie Targets</h3>
+        <p class="inside-desc">A personalized calorie guide using the Mifflin-St Jeor formula, so you know exactly how much to eat to create a gentle 200-calorie daily deficit.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-num">03</span>
+        <span class="inside-icon">🚶‍♀️</span>
+        <h3 class="inside-title">Gentle Movement Plans</h3>
+        <p class="inside-desc">Morning mini-moves and afternoon calorie burners for every day. No equipment, no gym. Walking, stretching, and simple bodyweight moves that add up fast.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-num">04</span>
+        <span class="inside-icon">💊</span>
+        <h3 class="inside-title">Vitamin & Supplement Guide</h3>
+        <p class="inside-desc">Daily supplement focus for midlife women — including Vitamin D3, magnesium, omega-3, collagen, B-complex, and probiotics, with timing guidance.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-num">05</span>
+        <span class="inside-icon">🌙</span>
+        <h3 class="inside-title">Pre-Sleep Rituals</h3>
+        <p class="inside-desc">A calming evening protocol for every night — because deep sleep is when fat truly melts. Cortisol-lowering habits that set you up to wake feeling restored.</p>
+      </div>
+      <div class="inside-card">
+        <span class="inside-num">06</span>
+        <span class="inside-icon">🧠</span>
+        <h3 class="inside-title">Daily Focus Themes</h3>
+        <p class="inside-desc">Each day has a teaching — from sugar awareness to hormones, hydration, mindful eating, and self-talk. Knowledge that transforms habits beyond 30 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE DAYS -->
+<section class="days-section">
+  <div class="section">
+    <div class="reveal">
+      <p class="section-label">A glimpse inside</p>
+      <h2 class="section-title">Every single day<br>is <em>fully planned.</em></h2>
+      <p class="section-body" style="margin-top: 16px;">Open the guide, follow the day. That's it. Here are three sample days from the plan.</p>
+    </div>
+    <div class="days-grid reveal">
+      <div class="day-card">
+        <div class="day-num">01</div>
+        <div class="day-theme">Understand Your Body</div>
+        <div class="day-tagline">Knowledge is the first pound lost.</div>
+        <div class="meal-row">
+          <div class="meal-tag"><span>Breakfast</span><span>Berry Greek Yogurt Bowl</span><span class="meal-cal">320 kcal</span></div>
+          <div class="meal-tag"><span>Lunch</span><span>Grilled Chicken Salad</span><span class="meal-cal">420 kcal</span></div>
+          <div class="meal-tag"><span>Dinner</span><span>Baked Lemon Salmon & Quinoa</span><span class="meal-cal">470 kcal</span></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">07</div>
+        <div class="day-theme">Mindful Eating</div>
+        <div class="day-tagline">Slow bites, deep results.</div>
+        <div class="meal-row">
+          <div class="meal-tag"><span>Breakfast</span><span>Cottage Cheese & Peach</span><span class="meal-cal">280 kcal</span></div>
+          <div class="meal-tag"><span>Lunch</span><span>Lentil & Veg Soup</span><span class="meal-cal">380 kcal</span></div>
+          <div class="meal-tag"><span>Dinner</span><span>Stuffed Sweet Potato</span><span class="meal-cal">430 kcal</span></div>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-num">19</div>
+        <div class="day-theme">Healthy Fats</div>
+        <div class="day-tagline">Avocado, olive oil, nuts.</div>
+        <div class="meal-row">
+          <div class="meal-tag"><span>Breakfast</span><span>Protein Smoothie</span><span class="meal-cal">300 kcal</span></div>
+          <div class="meal-tag"><span>Lunch</span><span>Salmon Spinach Salad</span><span class="meal-cal">450 kcal</span></div>
+          <div class="meal-tag"><span>Dinner</span><span>Zucchini Noodle Bolognese</span><span class="meal-cal">420 kcal</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section">
+    <div class="reveal">
+      <p class="section-label">Women who've done it</p>
+      <h2 class="section-title">Real <em>results,</em><br>real women.</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I've tried every diet. This is the first one where I wasn't hungry, never felt punished, and actually looked forward to eating. My face looks noticeably slimmer after just two weeks."</p>
+        <div class="testi-name">Sarah M.</div>
+        <div class="testi-detail">Age 44 · Lost 8 lbs in 30 days</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"The evening rituals changed everything for me. I was sleeping terribly and didn't realize how much that was affecting my weight. Now I sleep deeply and wake up lighter — literally."</p>
+        <div class="testi-name">Caroline R.</div>
+        <div class="testi-detail">Age 51 · Lost 6 lbs in 30 days</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"I love that every single day is planned. I'm a busy working mum. I cannot spend mental energy deciding what to eat. This plan just tells me exactly what to do and the food is genuinely delicious."</p>
+        <div class="testi-name">Priya K.</div>
+        <div class="testi-detail">Age 38 · Lost 5 lbs in 30 days</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section">
+    <div class="reveal">
+      <p class="section-label">Your investment</p>
+      <h2 class="section-title">One payment.<br><em>Lifetime access.</em></h2>
+    </div>
+    <div class="pricing-card reveal">
+      <span class="pricing-badge">Complete 30-Day Plan</span>
+      <p class="price-label">Your price today</p>
+      <p class="price-was">$47.00</p>
+      <p class="price-now"><sup>$</sup>27</p>
+      <p class="price-note">One-time payment · Instant PDF download · Yours forever</p>
+      <ul class="include-list">
+        <li class="include-item">30 beautifully designed day-by-day guides</li>
+        <li class="include-item">90 complete recipes with ingredients & methods</li>
+        <li class="include-item">Personalized calorie calculator (Mifflin-St Jeor)</li>
+        <li class="include-item">Daily gentle movement plans — no gym needed</li>
+        <li class="include-item">Supplement guide for women 30+</li>
+        <li class="include-item">Evening sleep & cortisol rituals</li>
+        <li class="include-item">Daily mindset & education themes</li>
+      </ul>
+      <a href="#" class="btn-primary-large">Download My Plan Now →</a>
+      <p class="guarantee-note">🔒 &nbsp; Secure checkout · Instant access · 30-day money-back guarantee</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section">
+    <div class="reveal">
+      <p class="section-label">Common questions</p>
+      <h2 class="section-title">Still have<br><em>questions?</em></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>Do I need a gym or any equipment?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">No equipment or gym required. Every movement in the plan — from morning mini-moves to daytime calorie burners — is designed to be done at home, in your neighborhood, or as part of your everyday routine (taking the stairs, parking further, dancing to your favorite songs).</p>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>Is this suitable for women in their 50s and beyond?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">Absolutely. The plan was specifically designed for women 30 and older, including those in their 40s, 50s, and beyond. The calorie targets, movement choices, and supplement recommendations are all chosen with midlife hormonal changes in mind.</p>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>What format is the plan in? How do I access it?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">It's a beautifully designed PDF guide, delivered instantly after purchase. You can read it on your phone, tablet, or computer, or print it out. You'll have instant access with no subscriptions or apps needed.</p>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>How much weight can I expect to lose?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">The plan is designed around a gentle 200-calorie daily deficit — a sustainable approach that leads to steady fat loss without deprivation. Results vary based on your starting weight, activity level, and consistency, but most women following the plan report losing 4–8 lbs over the 30 days, along with reduced bloating and a noticeably slimmer face.</p>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>What if it doesn't work for me?</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <p class="faq-a">We offer a 30-day money-back guarantee. If you follow the plan and aren't satisfied, contact us within 30 days of purchase for a full refund — no questions asked.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2 class="footer-cta-title">Thirty days from now,<br>you will be <em>radiant.</em></h2>
+  <p class="footer-cta-sub">The only difference is whether you start today.</p>
+  <a href="#pricing" class="btn-primary">Get Instant Access →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Radiant & Lean · <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="#">Contact</a></p>
+  <p style="margin-top:8px;">For informational purposes only. Consult your healthcare provider before beginning any dietary program.</p>
+</footer>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const wasOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!wasOpen) el.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
